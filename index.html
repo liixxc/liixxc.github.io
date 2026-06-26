@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="林奕辰 Ethan Lin 的雙語個人電子名片網站。">
+  <title>林奕辰 Ethan Lin | Digital Card</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <span class="brand-mark">EL</span>
+      <span class="brand-name" data-i18n="brandName">林奕辰</span>
+    </a>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="#about" data-i18n="navAbout">關於</a>
+      <a href="#work" data-i18n="navWork">事蹟</a>
+      <a href="#lab" data-i18n="navLab">實驗室</a>
+      <a href="#contact" data-i18n="navContact">聯絡</a>
+    </nav>
+    <div class="header-actions">
+      <button class="pill-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-panel" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" data-i18n="heroEyebrow">創意工程師 / 互動設計者 / 生成藝術玩家</p>
+        <h1 id="heroTitle" class="hero-title reveal">
+          <span data-i18n="heroName">林奕辰</span>
+          <span class="title-gradient" data-i18n="heroTagline">把想像力編譯成會發光的產品。</span>
+        </h1>
+        <p class="hero-text reveal" data-i18n="heroIntro">我是一位虛構的台北數位創作者，專長是把資料視覺化、聲音互動、AI 原型與精緻介面揉成一個流暢體驗。</p>
+        <div class="hero-actions reveal">
+          <a class="primary-btn magnetic" href="#contact" data-i18n="heroCta">開始交流</a>
+          <a class="secondary-btn magnetic" href="#work" data-i18n="heroCtaAlt">觀看事蹟</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-label="Abstract personal visual">
+        <div class="identity-stage">
+          <div class="device-frame">
+            <div class="signature-orb">
+              <span class="mono-mark">EL</span>
+              <i class="ring ring-one"></i>
+              <i class="ring ring-two"></i>
+              <i class="ring ring-three"></i>
+              <i class="light-ray ray-one"></i>
+              <i class="light-ray ray-two"></i>
+              <i class="light-ray ray-three"></i>
+            </div>
+            <div class="signal-lines" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+        <div class="metric-chip chip-a">
+          <strong>128</strong>
+          <span data-i18n="chipPrototypes">互動原型</span>
+        </div>
+        <div class="metric-chip chip-b">
+          <strong>4.9</strong>
+          <span data-i18n="chipRating">合作評分</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-stats section-panel" aria-label="Highlights">
+      <div class="stat reveal"><span class="stat-value" data-count="12">0</span><span data-i18n="statYears">年跨域創作</span></div>
+      <div class="stat reveal"><span class="stat-value" data-count="37">0</span><span data-i18n="statTalks">場分享與工作坊</span></div>
+      <div class="stat reveal"><span class="stat-value" data-count="860">0</span><span data-i18n="statCommits">個夜間提交</span></div>
+      <div class="stat reveal"><span class="stat-value" data-count="9">0</span><span data-i18n="statAwards">項虛構獎項</span></div>
+    </section>
+
+    <section class="about section-panel" id="about">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="aboutEyebrow">About</p>
+        <h2 data-i18n="aboutTitle">一個喜歡把複雜變漂亮的人。</h2>
+      </div>
+      <div class="about-grid">
+        <article class="glass-card wide reveal">
+          <h3 data-i18n="aboutCardTitle">關於我</h3>
+          <p data-i18n="aboutBody">奕辰相信好產品像一首節奏精準的歌：資訊要清楚，動線要自然，細節要讓人想多停留一秒。他曾替博物館、音樂節、永續品牌與教育新創打造沉浸式網站與資料儀表板。</p>
+        </article>
+        <article class="glass-card reveal">
+          <h3 data-i18n="interestTitle">興趣</h3>
+          <ul class="tag-list">
+            <li data-i18n="interestA">城市夜拍</li>
+            <li data-i18n="interestB">合成器</li>
+            <li data-i18n="interestC">咖啡沖煮</li>
+            <li data-i18n="interestD">生成藝術</li>
+          </ul>
+        </article>
+        <article class="glass-card reveal">
+          <h3 data-i18n="skillTitle">技能</h3>
+          <div class="skill-bars">
+            <span style="--level: 94%"><b>UI Motion</b></span>
+            <span style="--level: 88%"><b>Frontend</b></span>
+            <span style="--level: 82%"><b>Data Art</b></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="work section-panel" id="work">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="workEyebrow">Milestones</p>
+        <h2 data-i18n="workTitle">事蹟像晶片核心一樣，越多越快。</h2>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item reveal"><time>2026</time><h3 data-i18n="milestoneOneTitle">霓虹資料劇場 Neon Data Theater</h3><p data-i18n="milestoneOneBody">替虛構城市藝術節打造即時人流視覺化，將 18 個展區轉成會呼吸的光點地圖。</p></article>
+        <article class="timeline-item reveal"><time>2025</time><h3 data-i18n="milestoneTwoTitle">AI 共創筆記 Lumina Notes</h3><p data-i18n="milestoneTwoBody">設計一套 bilingual AI 筆記原型，支援靈感摘要、語氣轉換與可視化心智圖。</p></article>
+        <article class="timeline-item reveal"><time>2024</time><h3 data-i18n="milestoneThreeTitle">海風永續儀表板</h3><p data-i18n="milestoneThreeBody">把能源、天氣與社群回饋整理成適合董事會與民眾一起閱讀的互動報告。</p></article>
+      </div>
+    </section>
+
+    <section class="lab section-panel" id="lab">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="labEyebrow">Studio Signals</p>
+        <h2 data-i18n="labTitle">工作室裡永遠有新的實驗正在閃爍。</h2>
+      </div>
+      <div class="showcase">
+        <article class="feature-tile reveal"><span class="tile-number">01</span><h3 data-i18n="labOneTitle">聲音驅動介面</h3><p data-i18n="labOneBody">把鍵盤敲擊、環境音與互動節奏轉成微動畫，讓工具更有回饋感。</p></article>
+        <article class="feature-tile reveal"><span class="tile-number">02</span><h3 data-i18n="labTwoTitle">可感知資料故事</h3><p data-i18n="labTwoBody">用資料不是為了塞滿圖表，而是讓觀眾感覺到趨勢、重量與方向。</p></article>
+        <article class="feature-tile reveal"><span class="tile-number">03</span><h3 data-i18n="labThreeTitle">輕量 AI 原型</h3><p data-i18n="labThreeBody">用小而準的模型流程驗證產品想法，快速、清楚、容易被團隊接住。</p></article>
+      </div>
+    </section>
+
+    <section class="contact section-panel" id="contact">
+      <div class="contact-card reveal">
+        <div>
+          <p class="eyebrow" data-i18n="contactEyebrow">Contact</p>
+          <h2 data-i18n="contactTitle">想做一個會讓人停下來看的東西嗎？</h2>
+          <p data-i18n="contactBody">歡迎寄信、追蹤社群，或約一杯虛構但香氣十足的手沖咖啡。</p>
+        </div>
+        <div class="contact-links">
+          <a class="magnetic" href="mailto:ethan.lin@example.com">ethan.lin@example.com</a>
+          <a class="magnetic" href="#" aria-label="LinkedIn">LinkedIn / ethan-lin-lab</a>
+          <a class="magnetic" href="#" aria-label="Instagram">Instagram / @ethan.glow</a>
+          <a class="magnetic" href="#" aria-label="GitHub">GitHub / ethan-lin-fake</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footerText">© 2026 林奕辰 Ethan Lin. 虛構人物，真實靈感。</span>
+  </footer>
+</body>
+</html>
